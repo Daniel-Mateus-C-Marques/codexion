@@ -6,7 +6,7 @@
 /*   By: danicamp <danicamp@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/20 14:30:44 by danicamp          #+#    #+#             */
-/*   Updated: 2026/12/14 16:42:53 by danicamp         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:46:32 by danicamp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ static int number_parser(char *number)
 
 static t_scheduler scheduler_parser(char *scheduler)
 {
-	if (!strcmp("fifo", scheduler))
+	if (!strcmp("fifo", scheduler) || !strcmp("FIFO", scheduler))
 		return (FIFO);
-	else if (!strcmp("edf", scheduler))
+	else if (!strcmp("edf", scheduler) || !strcmp("EDF", scheduler))
 		return (EDF);
 	else
 		return (ERROR);
