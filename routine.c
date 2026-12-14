@@ -6,7 +6,7 @@
 /*   By: danicamp <danicamp@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 13:45:57 by danicamp          #+#    #+#             */
-/*   Updated: 2026/12/14 16:27:22 by danicamp         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:34:01 by danicamp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static void	is_compiling(t_coder *coder)
 
 static void	is_debbuging(t_coder *coder)
 {
-	print_log(coder, "is debbuging");
+	print_log(coder, "is debugging");
 	usleep(coder->program->config.time_to_debug * 1000);
 }
 
