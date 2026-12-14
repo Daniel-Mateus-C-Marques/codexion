@@ -6,7 +6,7 @@
 /*   By: danicamp <danicamp@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 13:45:57 by danicamp          #+#    #+#             */
-/*   Updated: 2026/11/16 16:14:57 by danicamp         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:27:22 by danicamp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,10 +140,10 @@ void	*coder_routine(void *arg)
 			if (!coder->program->simulation_over)
 			{
 				is_compiling(coder);
+				leave_dongles(coder);
 				is_debbuging(coder);
 				is_refactoring(coder);
 			}
-			leave_dongles(coder);
 		}
 	}
 	return (NULL);
