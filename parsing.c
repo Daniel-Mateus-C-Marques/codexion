@@ -6,7 +6,7 @@
 /*   By: danicamp <danicamp@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/20 14:30:44 by danicamp          #+#    #+#             */
-/*   Updated: 2026/11/05 13:48:26 by danicamp         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:42:53 by danicamp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,15 +34,6 @@ static int number_parser(char *number)
 
 static t_scheduler scheduler_parser(char *scheduler)
 {
-	int i;
-
-	i = 0;
-	while (scheduler[i])
-	{
-		if (scheduler[i] >= 'A' && scheduler[i] <= 'Z')
-			scheduler[i] += 32;
-		i++;
-	}
 	if (!strcmp("fifo", scheduler))
 		return (FIFO);
 	else if (!strcmp("edf", scheduler))
@@ -82,7 +73,7 @@ int config_checker(t_config config)
 		return (0);
 	if (config.dongle_cooldown < 0)
 		return (0);
-	if (config.scheduler == 2)
+	if (config.scheduler == ERROR)
 		return (0);
 	return (1);
 }
