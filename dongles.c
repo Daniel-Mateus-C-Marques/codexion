@@ -6,7 +6,7 @@
 /*   By: danicamp <danicamp@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 14:03:03 by danicamp          #+#    #+#             */
-/*   Updated: 2026/12/15 14:19:10 by danicamp         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:48:57 by danicamp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,17 +33,10 @@ int	init_dongles(t_sim *program)
 		program->dongles[i].id = i + 1;
 		program->dongles[i].in_use = 0;
 		program->dongles[i].available_at = 0;
-		program->dongles[i].ticket_counter = 0;
 		if (pthread_mutex_init(&program->dongles[i].lock, NULL))
 			return (destroy_dongles(program, i), -1);
 		if (pthread_cond_init(&program->dongles[i].cond, NULL))
 			return (pthread_mutex_destroy(&program->dongles[i].lock),
-				destroy_dongles(program, i), -1);
-		if (heap_init(&program->dongles[i].queue,
-				program->config.number_of_coders,
-				program->config.scheduler))
-			return (pthread_cond_destroy(&program->dongles[i].cond),
-				pthread_mutex_destroy(&program->dongles[i].lock),
 				destroy_dongles(program, i), -1);
 		i++;
 	}
