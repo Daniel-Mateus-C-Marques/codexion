@@ -6,7 +6,7 @@
 /*   By: danicamp <danicamp@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 14:03:03 by danicamp          #+#    #+#             */
-/*   Updated: 2026/12/16 13:48:57 by danicamp         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:57:04 by danicamp         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ static void	destroy_dongles(t_sim *program, int count)
 		count--;
 		pthread_mutex_destroy(&program->dongles[count].lock);
 		pthread_cond_destroy(&program->dongles[count].cond);
-		heap_free(&program->dongles[count].queue);
 	}
 }
 
