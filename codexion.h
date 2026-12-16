@@ -17,21 +17,6 @@ typedef enum e_scheduler
 	ERROR
 }	t_scheduler;
 
-typedef struct s_request
-{
-    int     coder_id;
-    long    fifo_key;
-    long    edf_key;
-}   t_request;
-
-typedef struct s_heap
-{
-    t_request   *items;
-    int         size;
-    int         capacity;
-    t_scheduler scheduler;
-}   t_heap;
-
 typedef struct s_config
 {
 	int	number_of_coders;
@@ -51,8 +36,6 @@ typedef struct s_dongle
 	long			available_at;
 	pthread_mutex_t	lock;
 	pthread_cond_t	cond;
-	t_heap          queue;
-    long            ticket_counter;
 }	t_dongle;
 
 typedef struct s_coder
@@ -112,12 +95,5 @@ typedef struct s_sim
 
 	// Simulator
 	int			start_threads(t_sim *program);
-
-	// Heap
-    int         heap_init(t_heap *h, int capacity, t_scheduler sched);
-    void        heap_free(t_heap *h);
-    void        heap_push(t_heap *h, t_request req);
-    t_request   heap_pop_min(t_heap *h);
-    t_request   heap_peek_min(t_heap *h);
 
 	#endif
